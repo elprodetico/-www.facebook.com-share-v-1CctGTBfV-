@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mi ubicación</title>
+</head>
+
+<body style="font-family: Arial; padding: 20px; background: white;">
+
+<h1>Tu información</h1>
+
+<p id="info">Cargando ubicación...</p>
+
+<script>
+
+fetch("https://api.ipify.org?format=json")
+.then(res => res.json())
+.then(ipData => {
+
+navigator.geolocation.getCurrentPosition(function(pos){
+
+let lat = pos.coords.latitude;
+let lon = pos.coords.longitude;
+let precision = pos.coords.accuracy;
+
+document.getElementById("info").innerHTML =
+`
+<b>IP:</b> ${ipData.ip}<br><br>
+
+<b>Latitud:</b> ${lat}<br>
+<b>Longitud:</b> ${lon}<br>
+<b>Precisión aproximada:</b> ${precision} metros<br><br>
+
+<a target="_blank"
+href="https://maps.google.com/?q=${lat},${lon}">
+Abrir en Google Maps
+</a>
+`;
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
